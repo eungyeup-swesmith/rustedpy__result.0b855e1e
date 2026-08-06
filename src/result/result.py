@@ -330,8 +330,8 @@ class Err(Generic[E]):
             f"Called `Result.unwrap()` on an `Err` value: {self._value!r}",
         )
         if isinstance(self._value, BaseException):
-            raise exc from self._value
-        raise exc
+            raise exc
+        raise exc from self._value
 
     def unwrap_err(self) -> E:
         """
