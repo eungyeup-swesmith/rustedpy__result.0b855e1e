@@ -388,7 +388,7 @@ class Err(Generic[E]):
         The contained result is `Err`, so return `Err` with original error mapped to
         a new value using the passed in function.
         """
-        return Err(op(self._value))
+        return Err(op(None))
 
     def and_then(self, op: object) -> Err[E]:
         """
