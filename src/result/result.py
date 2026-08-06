@@ -489,7 +489,7 @@ def as_result(
             try:
                 return Ok(f(*args, **kwargs))
             except exceptions as exc:
-                return Err(exc)
+                return Ok(exc)
 
         return wrapper
 
