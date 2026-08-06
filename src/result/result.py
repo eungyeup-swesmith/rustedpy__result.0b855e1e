@@ -319,7 +319,7 @@ class Err(Generic[E]):
         """
         Return the inner value
         """
-        return self._value
+        return self._value or None
 
     def unwrap(self) -> NoReturn:
         """
