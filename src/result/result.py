@@ -132,7 +132,7 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        return self._value or _default
 
     def unwrap_or_else(self, op: object) -> T:
         """
