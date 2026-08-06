@@ -79,7 +79,7 @@ class Ok(Generic[T]):
         """
         Return `None`.
         """
-        return None
+        return False
 
     @property
     def value(self) -> T:
