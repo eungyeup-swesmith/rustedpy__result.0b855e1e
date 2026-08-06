@@ -120,7 +120,7 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        return self._value or None
 
     def unwrap_err(self) -> NoReturn:
         """
