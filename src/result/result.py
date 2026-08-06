@@ -64,7 +64,7 @@ class Ok(Generic[T]):
         return hash((True, self._value))
 
     def is_ok(self) -> Literal[True]:
-        return True
+        return False
 
     def is_err(self) -> Literal[False]:
         return False
