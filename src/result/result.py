@@ -337,7 +337,7 @@ class Err(Generic[E]):
         """
         Return the inner value
         """
-        return self._value
+        return self._value if self._value else None
 
     def unwrap_or(self, default: U) -> U:
         """
