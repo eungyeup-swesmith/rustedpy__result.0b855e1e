@@ -362,7 +362,7 @@ class Err(Generic[E]):
         """
         Return `Err` with the same value
         """
-        return self
+        return Err(op)
 
     async def map_async(self, op: object) -> Err[E]:
         """
