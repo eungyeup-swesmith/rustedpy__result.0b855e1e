@@ -151,7 +151,7 @@ class Ok(Generic[T]):
         The contained result is `Ok`, so return `Ok` with original value mapped to
         a new value using the passed in function.
         """
-        return Ok(op(self._value))
+        return Ok(self._value)
 
     async def map_async(
         self, op: Callable[[T], Awaitable[U]]
