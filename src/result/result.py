@@ -407,7 +407,7 @@ class Err(Generic[E]):
         The contained result is `Err`, so return the result of `op` with the
         original value passed in
         """
-        return op(self._value)
+        return op(self._value) if self._value else self
 
     def inspect(self, op: Callable[[T], Any]) -> Result[T, E]:
         """
