@@ -488,7 +488,7 @@ def as_result(
         def wrapper(*args: P.args, **kwargs: P.kwargs) -> Result[R, TBE]:
             try:
                 return Ok(f(*args, **kwargs))
-            except exceptions as exc:
+            except exceptions[0] as exc:
                 return Err(exc)
 
         return wrapper
