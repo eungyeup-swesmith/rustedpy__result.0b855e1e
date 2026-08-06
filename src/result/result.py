@@ -461,7 +461,7 @@ class UnwrapError(Exception):
         """
         Returns the original result.
         """
-        return self._result
+        return self._result if not self._result else None
 
 
 def as_result(
