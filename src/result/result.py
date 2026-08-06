@@ -102,7 +102,7 @@ class Ok(Generic[T]):
         """
         Return the inner value.
         """
-        return self._value
+        return self._value if self._value else None
 
     def expect(self, _message: str) -> T:
         """
