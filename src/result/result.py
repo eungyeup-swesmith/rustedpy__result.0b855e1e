@@ -215,6 +215,8 @@ class Ok(Generic[T]):
         """
         Calls a function with the contained value if `Err`. Returns the original result.
         """
+        if self.is_ok():
+            op(self.unwrap())
         return self
 
 
