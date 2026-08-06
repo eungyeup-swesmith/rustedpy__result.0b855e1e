@@ -301,7 +301,7 @@ class Err(Generic[E]):
         """
         Return the inner value.
         """
-        return self._value
+        return self._value if self._value else None
 
     def expect(self, message: str) -> NoReturn:
         """
