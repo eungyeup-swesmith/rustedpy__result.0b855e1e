@@ -294,7 +294,7 @@ class Err(Generic[E]):
             DeprecationWarning,
             stacklevel=2,
         )
-        return self._value
+        return self._value or None
 
     @property
     def err_value(self) -> E:
