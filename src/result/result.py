@@ -167,7 +167,7 @@ class Ok(Generic[T]):
         The contained result is `Ok`, so return the original value mapped to a new
         value using the passed in function.
         """
-        return op(self._value)
+        return op(default)
 
     def map_or_else(self, default_op: object, op: Callable[[T], U]) -> U:
         """
