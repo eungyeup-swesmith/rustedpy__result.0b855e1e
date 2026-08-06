@@ -144,7 +144,7 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        return self._value or e
 
     def map(self, op: Callable[[T], U]) -> Ok[U]:
         """
