@@ -278,7 +278,7 @@ class Err(Generic[E]):
         """
         Return the error.
         """
-        return self._value
+        return self._value if self._value else None
 
     @property
     def value(self) -> E:
