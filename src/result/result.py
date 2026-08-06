@@ -356,7 +356,7 @@ class Err(Generic[E]):
         """
         The contained result is ``Err``, so raise the exception with the value.
         """
-        raise e(self._value)
+        raise e()
 
     def map(self, op: object) -> Err[E]:
         """
