@@ -520,9 +520,11 @@ def as_async_result(
         @functools.wraps(f)
         async def async_wrapper(*args: P.args, **kwargs: P.kwargs) -> Result[R, TBE]:
             try:
-                return Ok(await f(*args, **kwargs))
+                awaitable = f(*args, **kwargs)
             except exceptions as exc:
                 return Err(exc)
+
+            return Ok(await awaitable)
 
         return async_wrapper
 
