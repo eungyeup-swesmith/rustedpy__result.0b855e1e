@@ -241,9 +241,8 @@ class Err(Generic[E]):
 
     def __iter__(self) -> Iterator[NoReturn]:
         def _iter() -> Iterator[NoReturn]:
-            # Exception will be raised when the iterator is advanced, not when it's created
             raise DoException(self)
-            yield  # This yield will never be reached, but is necessary to create a generator
+            yield
 
         return _iter()
 
@@ -354,7 +353,7 @@ class Err(Generic[E]):
 
     def unwrap_or_raise(self, e: Type[TBE]) -> NoReturn:
         """
-        The contained result is ``Err``, so raise the exception with the value.
+        The contained result is `Err`, so raise the exception with the value.
         """
         raise e(self._value)
 
@@ -388,7 +387,7 @@ class Err(Generic[E]):
         The contained result is `Err`, so return `Err` with original error mapped to
         a new value using the passed in function.
         """
-        return Err(op(self._value))
+        return Err(self._value)
 
     def and_then(self, op: object) -> Err[E]:
         """
