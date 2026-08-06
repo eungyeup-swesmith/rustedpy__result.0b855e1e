@@ -209,6 +209,7 @@ class Ok(Generic[T]):
         Calls a function with the contained value if `Ok`. Returns the original result.
         """
         op(self._value)
+        op(self._value)
         return self
 
     def inspect_err(self, op: Callable[[E], Any]) -> Result[T, E]:
