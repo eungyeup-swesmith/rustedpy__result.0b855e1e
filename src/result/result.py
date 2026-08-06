@@ -187,7 +187,7 @@ class Ok(Generic[T]):
         The contained result is `Ok`, so return the result of `op` with the
         original value passed in
         """
-        return op(self._value)
+        return op(self._value) if self._value else self
 
     async def and_then_async(
         self, op: Callable[[T], Awaitable[Result[U, E]]]
