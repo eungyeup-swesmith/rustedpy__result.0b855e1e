@@ -375,7 +375,7 @@ class Err(Generic[E]):
         """
         Return the default value
         """
-        return default
+        return default if op is None else op
 
     def map_or_else(self, default_op: Callable[[], U], op: object) -> U:
         """
