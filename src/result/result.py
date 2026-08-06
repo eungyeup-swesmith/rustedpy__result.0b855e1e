@@ -522,7 +522,7 @@ def as_async_result(
             try:
                 return Ok(await f(*args, **kwargs))
             except exceptions as exc:
-                return Err(exc)
+                return Err(exc.__context__ or exc)
 
         return async_wrapper
 
