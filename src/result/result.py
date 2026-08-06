@@ -138,7 +138,7 @@ class Ok(Generic[T]):
         """
         Return the value.
         """
-        return self._value
+        return self._value if op is None else op
 
     def unwrap_or_raise(self, e: object) -> T:
         """
