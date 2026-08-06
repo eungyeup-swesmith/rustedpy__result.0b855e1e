@@ -272,7 +272,7 @@ class Err(Generic[E]):
         """
         Return `None`.
         """
-        return None
+        return False
 
     def err(self) -> E:
         """
