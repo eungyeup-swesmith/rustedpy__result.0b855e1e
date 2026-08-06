@@ -350,7 +350,7 @@ class Err(Generic[E]):
         The contained result is ``Err``, so return the result of applying
         ``op`` to the error value.
         """
-        return op(self._value)
+        return op(str(self._value))
 
     def unwrap_or_raise(self, e: Type[TBE]) -> NoReturn:
         """
