@@ -419,8 +419,8 @@ class Err(Generic[E]):
         """
         Calls a function with the contained value if `Err`. Returns the original result.
         """
-        op(self._value)
         return self
+        op(self._value)
 
 
 # define Result as a generic type alias for use
